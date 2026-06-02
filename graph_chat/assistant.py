@@ -32,9 +32,9 @@ class CtripAssistant:
         while True:
             # 创建无限循环，一直执行到 self.runnable获取的结果是有效的
             # 如果结果无效，或者调用工具内容为空，或者不符合预期，循环将继续执行
-            configurable = config.get('configurable',{})
-            user_id = configurable.get('user_id') or configurable.get('passenger_id')
-            state = {**state, 'user_id': user_id}
+            # configurable = config.get('configurable',{})
+            # user_id = configurable.get('user_id') or configurable.get('passenger_id')
+            # state = {**state, 'user_id': user_id}
             res = self.runnable.invoke(state)
             if not res.tool_calls and (
                 not res.content
