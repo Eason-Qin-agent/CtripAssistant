@@ -190,6 +190,15 @@ wheels = [
 ]
 
 [[package]]
+name = "end"
+version = "1.3.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/d0/8b/ff2bff8e114fda9c7a15e516443fb41d480594f365917e6dddda1ae4f532/end-1.3.1.tar.gz", hash = "sha256:fe6c712a37077db00fdc34ba84554f36275b9d1efbf598411e9471ef67275b1e", size = 3099, upload-time = "2016-11-04T16:32:53.824Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/00/a5/e8d84c3b1f12f81b18b2268d2afa0d91ebb9d1a04cfb21281081decc9941/end-1.3.1-py3-none-any.whl", hash = "sha256:8332fb4a1250e25c39f23cb5d05a8599539b85004a9b43b571bc904135c05539", size = 4339, upload-time = "2016-11-04T16:33:00.003Z" },
+]
+
+[[package]]
 name = "frozenlist"
 version = "1.8.0"
 source = { registry = "https://pypi.org/simple" }
@@ -870,6 +879,7 @@ version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
     { name = "anymessage" },
+    { name = "end" },
     { name = "langchain-community" },
     { name = "langchain-core" },
     { name = "langchain-openai" },
@@ -882,6 +892,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "anymessage", specifier = ">=0.1.0" },
+    { name = "end", specifier = ">=1.3.1" },
     { name = "langchain-community", specifier = ">=0.4.2" },
     { name = "langchain-core", specifier = ">=1.4.0" },
     { name = "langchain-openai", specifier = ">=1.2.2" },

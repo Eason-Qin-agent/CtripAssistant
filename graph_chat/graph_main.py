@@ -2,12 +2,12 @@ import uuid
 
 from langchain_core.messages import ToolMessage
 from langgraph.checkpoint.memory import MemorySaver
-from langgraph.constants import START
+from langgraph.constants import START, END
 from langgraph.graph import StateGraph
 from langgraph.prebuilt import tools_condition
 
 from graph_chat import draw_png
-from graph_chat.assistant import create_assistant_node, part_tools
+from graph_chat.assistant import create_assistant_node, safe_tools, sensitive_tools
 from graph_chat.state import State
 from tools.flights_tools import fetch_user_flight_information
 from tools.init_db import update_dates
@@ -35,31 +35,58 @@ builder.add_node('fetch_user_info',get_user_info)
 builder.add_edge(START,'fetch_user_info')
 #添加一个节点 自定义函数 或者 定义一个类（企业开发用）
 builder.add_node('assistant',create_assistant_node())
-#添加一个tools节点，该节点创建一个带有回退机制的工具节点
-builder.add_node('tools',create_tool_node_with_fallback(part_tools))
+
+#添加两个tools节点，该节点创建一个带有回退机制的工具节点
+builder.add_node('safe_tools',create_tool_node_with_fallback(safe_tools))
+builder.add_node('sensitive_tools',create_tool_node_with_fallback(sensitive_tools))
 
 #定义边，边决定了控制流如何移动
 #从起始点start到assistant节点添加一条边
 builder.add_edge('fetch_user_info','assistant')
 # 从"assistant" 节点根据条件判断添加到其他节点的边
-# 使用tools_condition 来决定哪些条件满足时跳转到哪些节点
+# # 使用tools_condition 来决定哪些条件满足时跳转到哪些节点
+# builder.add_conditional_edges(
+#     'assistant',
+#     tools_condition
+# )
+
+def route_conditional_tools (state: State ) ->str:
+    '''
+    根据状态判断下个路由的节点
+    :param state:
+    :return:
+    '''
+    next_node =  tools_condition(state)
+    if next_node == END:
+        return END
+
+    aimessages = state['messages'][-1]
+    tool_call =  aimessages.tool_calls[0]
+    if tool_call['name'] in sensitive_tools:
+        return 'sensitive_tools'
+    return 'safe_tools'
+
+
 builder.add_conditional_edges(
     'assistant',
-    tools_condition
+    route_conditional_tools,
+    ['safe_tools','sensitive_tools',END]
 )
 
+
 #从tools节点回到assistant节点添加一条边
-builder.add_edge('tools','assistant')
+builder.add_edge('safe_tools','assistant')
+builder.add_edge('sensitive_tools','assistant')
 
 #检查点让状态图可以持久化其状态
 # 这个是整个状态图的完整内存
 memory = MemorySaver()
 
 #编译状态图，配置检查点为memory,配置检查点
-graph = builder.compile(checkpointer=memory,interrupt_before=['tools'])
+graph = builder.compile(checkpointer=memory,interrupt_before=['sensitive_tools'])
 
 
-draw_png.draw_graph(graph,'graph2.png')
+draw_png.draw_graph(graph,'graph3.png')
 
 session_id = str(uuid.uuid4())
 
@@ -82,6 +109,12 @@ _printed = set()
 1 State类添加user id
 2. Assistant直接从State中获取user id
 3. 修改Graph 添加一个用户信息节点
+
+版本2
+只对安全，修改数据进行确认，查询数据直接放行
+
+1.工具区分敏感数据和简单安全工具
+2.修改graph  把tool分成2个
 '''
 
 while True:
