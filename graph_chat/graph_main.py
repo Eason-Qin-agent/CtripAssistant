@@ -115,6 +115,11 @@ _printed = set()
 
 1.工具区分敏感数据和简单安全工具
 2.修改graph  把tool分成2个
+
+
+版本3
+将每个模块拆分成一个agent
+
 '''
 
 while True:
