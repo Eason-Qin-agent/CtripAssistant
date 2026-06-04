@@ -1,5 +1,6 @@
 from datetime import datetime
 
+from langchain_community.tools import TavilySearchResults
 from langchain_core.prompts import ChatPromptTemplate
 import os
 import dotenv
@@ -18,7 +19,7 @@ os.environ["OPENAI_BASE_URL"] = os.getenv("OPENAI_URL", "")
 llm = ChatOpenAI(
         model="qwen3-next-80b-a3b-instruct",
     )
-
+tavily_tool = TavilySearchResults(max_results=1)
 # 航班预订助手
 flight_booking_prompt = ChatPromptTemplate.from_messages(
     [
