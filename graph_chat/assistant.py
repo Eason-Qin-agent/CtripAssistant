@@ -66,7 +66,7 @@ primary_assistant_prompt = ChatPromptTemplate.from_messages(
             "向客户提供详细的信息，并且在确定信息不可用之前总是复查数据库。"
             "在搜索时，请坚持不懈。如果第一次搜索没有结果，请扩大查询范围。"
             "如果搜索无果，请扩大搜索范围后再放弃。"
-            "\n\n当前用户的航班信息:\n<Flights>\n{user_info}\n</Fllights>"
+            "\n\n当前用户的航班信息:\n<Flights>\n{user_id}\n</Fllights>"
             "\n当前时间: {time}.",
         ),
         ("placeholder", "{messages}"),
