@@ -5,11 +5,13 @@ requires-python = ">=3.14"
 dependencies = [
     "anymessage>=0.1.0",
     "end>=1.3.1",
+    "gradio>=6.16.0",
     "langchain-community>=0.4.2",
     "langchain-core>=1.4.0",
     "langchain-openai>=1.2.2",
     "langgraph>=1.2.2",
     "pandas>=3.0.3",
+    "python-jose",
     "pytz>=2026.2",
     "tavily-python>=0.7.24",
 ]
